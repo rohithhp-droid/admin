@@ -255,11 +255,17 @@ export const DEFAULT_CHANNELS: ChannelConfig = {
   },
   instagram: {
     connected: false,
+    metaBusinessAccountId: '',
+    facebookPageId: '',
     instagramAccountId: '',
     facebookAppId: '',
     accessToken: '',
     webhookUrl: 'https://api.engagement.com/hooks/ig/v1',
-    verifyToken: 'custom_verification_string'
+    verifyToken: 'custom_verification_string',
+    autoReplyEnabled: false,
+    defaultDmTemplate: 'Hi {{name}}, thanks for reaching out! How can we help today?',
+    defaultFollowMessage: 'Thanks for following us! Stay tuned for our latest updates.',
+    dailyMessagingLimit: 250,
   }
 };
 

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Share2, CheckCircle2, Copy, Eye, EyeOff, RefreshCw, Zap, Unlink, Check } from 'lucide-react';
 import { ChannelConfig } from '../../types';
 
@@ -19,6 +19,22 @@ export const ChannelIntegrationView: React.FC<ChannelIntegrationViewProps> = ({
   const [testingWa, setTestingWa] = useState(false);
   const [testingIg, setTestingIg] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
+
+  useEffect(() => {
+    setIgConfig(channels.instagram);
+  }, [channels.instagram]);
+
+  const updateIgConfig = (changes: Partial<typeof igConfig>) => {
+    const updatedChannels = {
+      ...channels,
+      instagram: {
+        ...igConfig,
+        ...changes,
+      },
+    };
+    setIgConfig(updatedChannels.instagram);
+    onUpdateChannels(updatedChannels);
+  };
 
   const copyToClipboard = (text: string, label: string) => {
     navigator.clipboard.writeText(text);
@@ -246,13 +262,39 @@ export const ChannelIntegrationView: React.FC<ChannelIntegrationViewProps> = ({
             <div className="flex flex-col gap-3.5 text-xs">
               <div>
                 <label className="block text-[11px] font-semibold text-slate-500 mb-1">
+                  Meta Business Account ID
+                </label>
+                <input
+                  type="text"
+                  placeholder="e.g. MBA_10293847"
+                  value={igConfig.metaBusinessAccountId}
+                  onChange={(e) => updateIgConfig({ metaBusinessAccountId: e.target.value })}
+                  className="w-full bg-[#f8f9ff] px-3 py-2 rounded-lg border border-[#e2e8f0] text-slate-800 font-mono text-xs focus:ring-2 focus:ring-blue-500 focus:outline-none"
+                />
+              </div>
+
+              <div>
+                <label className="block text-[11px] font-semibold text-slate-500 mb-1">
+                  Connected Facebook Page
+                </label>
+                <input
+                  type="text"
+                  placeholder="e.g. Zyvora Official"
+                  value={igConfig.facebookPageId}
+                  onChange={(e) => updateIgConfig({ facebookPageId: e.target.value })}
+                  className="w-full bg-[#f8f9ff] px-3 py-2 rounded-lg border border-[#e2e8f0] text-slate-800 font-mono text-xs focus:ring-2 focus:ring-blue-500 focus:outline-none"
+                />
+              </div>
+
+              <div>
+                <label className="block text-[11px] font-semibold text-slate-500 mb-1">
                   Instagram Business Account ID
                 </label>
                 <input
                   type="text"
                   placeholder="e.g. IG_882910248"
                   value={igConfig.instagramAccountId}
-                  onChange={(e) => setIgConfig({ ...igConfig, instagramAccountId: e.target.value })}
+                  onChange={(e) => updateIgConfig({ instagramAccountId: e.target.value })}
                   className="w-full bg-[#f8f9ff] px-3 py-2 rounded-lg border border-[#e2e8f0] text-slate-800 font-mono text-xs focus:ring-2 focus:ring-blue-500 focus:outline-none"
                 />
               </div>
@@ -265,7 +307,7 @@ export const ChannelIntegrationView: React.FC<ChannelIntegrationViewProps> = ({
                   type="text"
                   placeholder="e.g. FB_APP_1290384"
                   value={igConfig.facebookAppId}
-                  onChange={(e) => setIgConfig({ ...igConfig, facebookAppId: e.target.value })}
+                  onChange={(e) => updateIgConfig({ facebookAppId: e.target.value })}
                   className="w-full bg-[#f8f9ff] px-3 py-2 rounded-lg border border-[#e2e8f0] text-slate-800 font-mono text-xs focus:ring-2 focus:ring-blue-500 focus:outline-none"
                 />
               </div>
@@ -278,7 +320,7 @@ export const ChannelIntegrationView: React.FC<ChannelIntegrationViewProps> = ({
                   type={showIgToken ? 'text' : 'password'}
                   placeholder="Enter Graph API access token"
                   value={igConfig.accessToken}
-                  onChange={(e) => setIgConfig({ ...igConfig, accessToken: e.target.value })}
+                  onChange={(e) => updateIgConfig({ accessToken: e.target.value })}
                   className="w-full bg-[#f8f9ff] px-3 py-2 rounded-lg border border-[#e2e8f0] text-slate-800 font-mono text-xs focus:ring-2 focus:ring-blue-500 focus:outline-none"
                 />
               </div>
@@ -299,6 +341,67 @@ export const ChannelIntegrationView: React.FC<ChannelIntegrationViewProps> = ({
                 <div className="bg-[#f8f9ff] px-3 py-2 rounded-lg border border-[#e2e8f0] font-mono text-slate-600 text-[11px]">
                   {igConfig.verifyToken}
                 </div>
+              </div>
+            </div>
+          </div>
+
+          <div className="pt-6 mt-6 border-t border-[#e2e8f0]">
+            <div className="flex items-center justify-between mb-4">
+              <div>
+                <h3 className="text-sm font-bold text-[#0b1c30]">Instagram Settings</h3>
+                <p className="text-[11px] text-slate-500 mt-1">
+                  Manage auto-replies, default inbox routing messages, and daily send limits.
+                </p>
+              </div>
+            </div>
+
+            <div className="grid gap-4 text-xs">
+              <label className="flex items-center gap-3 rounded-xl border border-[#e2e8f0] bg-[#f8f9ff] px-3 py-3">
+                <input
+                  type="checkbox"
+                  checked={igConfig.autoReplyEnabled}
+                  onChange={(e) => updateIgConfig({ autoReplyEnabled: e.target.checked })}
+                  className="h-4 w-4 accent-[#2563eb]"
+                />
+                <span className="font-semibold text-slate-700">Auto-reply enabled</span>
+              </label>
+
+              <div>
+                <label className="block text-[11px] font-semibold text-slate-500 mb-1">
+                  Default DM template
+                </label>
+                <textarea
+                  value={igConfig.defaultDmTemplate}
+                  onChange={(e) => updateIgConfig({ defaultDmTemplate: e.target.value })}
+                  rows={3}
+                  className="w-full bg-[#f8f9ff] px-3 py-2 rounded-lg border border-[#e2e8f0] text-slate-800 text-xs resize-none focus:ring-2 focus:ring-blue-500 focus:outline-none"
+                />
+              </div>
+
+              <div>
+                <label className="block text-[11px] font-semibold text-slate-500 mb-1">
+                  Default follow message
+                </label>
+                <textarea
+                  value={igConfig.defaultFollowMessage}
+                  onChange={(e) => updateIgConfig({ defaultFollowMessage: e.target.value })}
+                  rows={3}
+                  className="w-full bg-[#f8f9ff] px-3 py-2 rounded-lg border border-[#e2e8f0] text-slate-800 text-xs resize-none focus:ring-2 focus:ring-blue-500 focus:outline-none"
+                />
+              </div>
+
+              <div>
+                <label className="block text-[11px] font-semibold text-slate-500 mb-1">
+                  Daily messaging limit
+                </label>
+                <input
+                  type="number"
+                  min={0}
+                  value={igConfig.dailyMessagingLimit}
+                  onChange={(e) => updateIgConfig({ dailyMessagingLimit: Number(e.target.value) })}
+                  className="w-full bg-[#f8f9ff] px-3 py-2 rounded-lg border border-[#e2e8f0] text-slate-800 font-mono text-xs focus:ring-2 focus:ring-blue-500 focus:outline-none"
+                />
+                <p className="text-[11px] text-slate-500 mt-1">Set the maximum outbound Instagram messages allowed per day.</p>
               </div>
             </div>
           </div>

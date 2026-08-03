@@ -95,11 +95,17 @@ export interface ChannelConfig {
   };
   instagram: {
     connected: boolean;
+    metaBusinessAccountId: string;
+    facebookPageId: string;
     instagramAccountId: string;
     facebookAppId: string;
     accessToken: string;
     webhookUrl: string;
     verifyToken: string;
+    autoReplyEnabled: boolean;
+    defaultDmTemplate: string;
+    defaultFollowMessage: string;
+    dailyMessagingLimit: number;
   };
 }
 
